@@ -963,13 +963,13 @@ Transform:
   m_GameObject: {fileID: 133456084}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalPosition: {x: 2.53922, y: 3.23172, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 912487347}
   - {fileID: 235359061}
-  m_Father: {fileID: 1198029897}
+  m_Father: {fileID: 160850404}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &145293291
 GameObject:
@@ -1183,6 +1183,39 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 647820574}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &160850403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 160850404}
+  m_Layer: 0
+  m_Name: Mob_Scout IS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &160850404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160850403}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.53922, y: 25.80828, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1198029897}
+  - {fileID: 133456085}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &192845803
 GameObject:
@@ -4244,6 +4277,7 @@ GameObject:
   m_Component:
   - component: {fileID: 647820574}
   - component: {fileID: 647820573}
+  - component: {fileID: 647820579}
   - component: {fileID: 647820577}
   - component: {fileID: 647820578}
   - component: {fileID: 647820576}
@@ -4417,6 +4451,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2ad0a86c4a3cbd41a4f65b5f9ba895e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  playerData: {fileID: 11400000, guid: a70d180698318ae409fe3e5088cc768a, type: 2}
   accSpeed: 3
   speed: 8
   boostMaxSpeed: 13
@@ -4425,6 +4460,9 @@ MonoBehaviour:
   h: 0
   v: 0
   rb: {fileID: 0}
+  boostCap: 0
+  boostTimer: 0
+  canBoost: 1
   orgRotPos: 0
   maxRotPosL: 25
   maxRotPosR: -25
@@ -4451,6 +4489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b218f3ea4b97da440a9dab54cc50897e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAction
+  playerData: {fileID: 11400000, guid: a70d180698318ae409fe3e5088cc768a, type: 2}
   shootPos: {fileID: 156152978}
   mainWeapon: {fileID: 6800293445108262717, guid: 5e448d044920ac346b31d265b8eb2de8, type: 3}
   secondaryWeapon: {fileID: 7581462870878576767, guid: 8b36f1b8c0c857b43a427698f5b5f95d, type: 3}
@@ -4459,6 +4498,22 @@ MonoBehaviour:
   coolDownStart: 5
   coolDownSpeed: 5
   canShoot: 0
+--- !u!114 &647820579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647820572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cfa5fa6fbdbfa74197d5a8b24d4d030, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageHandle
+  playerData: {fileID: 11400000, guid: a70d180698318ae409fe3e5088cc768a, type: 2}
+  playerHP: 0
+  canTakeDamage: 1
+  hitVFX: {fileID: 5340151824416370386, guid: 31065c0666795194a8d125db990cee76, type: 3}
 --- !u!1 &678909535
 GameObject:
   m_ObjectHideFlags: 0
@@ -7628,7 +7683,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2258101336206942032, guid: ef019b35bcbc5944badc90ddb9e4f955, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7663,8 +7718,8 @@ MonoBehaviour:
   curPatrolCheck: {fileID: 0}
   mobMissilePrefab: {fileID: 2665801761107445318, guid: 84f7841d1c9424b4497b75461a0f0417, type: 3}
   missileSpawnPos: {fileID: 772546483}
-  attackRange: 0
-  attackCoolDown: 0
+  attackRange: 12
+  attackCoolDown: 3
   attackTimer: 0
   hitVFX: {fileID: 5340151824416370386, guid: 31065c0666795194a8d125db990cee76, type: 3}
   deathVFX: {fileID: 5382740679156714247, guid: 79b900c13830bf34a814a28f330f745f, type: 3}
@@ -7677,15 +7732,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198029892}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 29.04, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2.53922, y: -20.43, z: 0}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 133456085}
   - {fileID: 2019302212}
   - {fileID: 772546483}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 160850404}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1218385868
 GameObject:
@@ -13517,4 +13571,4 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 647820574}
   - {fileID: 936921530}
-  - {fileID: 1198029897}
+  - {fileID: 160850404}

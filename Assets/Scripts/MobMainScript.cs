@@ -74,6 +74,18 @@ public class MobMainScript : MonoBehaviour
 
         HandleMobState();
     }
+    public void RotateMob(Vector2 direction)
+    {
+        if (direction == Vector2.zero)
+            return;
+
+        Quaternion rotation = Quaternion.FromToRotation(
+            Vector3.down,
+            direction
+        );
+
+        rb.MoveRotation(rotation.eulerAngles.z);
+    }
 
     public void MobCoolDown()
     {
@@ -123,6 +135,9 @@ public class MobMainScript : MonoBehaviour
 
         Vector2 targetPos = curPatrolCheck.position;
 
+        Vector2 direction = targetPos - rb.position;
+        RotateMob(direction);
+
         rb.MovePosition(Vector2.MoveTowards(
             rb.position,
             targetPos,
@@ -163,6 +178,9 @@ public class MobMainScript : MonoBehaviour
             return;
         }
 
+        Vector2 direction = curTarget.position - transform.position;
+        RotateMob(direction);
+
         rb.MovePosition(Vector2.MoveTowards(
             rb.position,
             curTarget.position,
@@ -177,6 +195,9 @@ public class MobMainScript : MonoBehaviour
             ChangeState(MobState.Patrol);
             return;
         }
+        Vector2 direction = curTarget.position - transform.position;
+
+        RotateMob(direction);
 
         float distance = Vector2.Distance(
             transform.position,

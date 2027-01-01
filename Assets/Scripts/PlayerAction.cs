@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerAction : MonoBehaviour
 {
+    public PlayerStats playerData;
+
     public Transform shootPos;
 
     public GameObject mainWeapon;
@@ -17,6 +19,8 @@ public class PlayerAction : MonoBehaviour
 
     void Start()
     {
+        coolDownSpeed = playerData.FireRate;
+
         canShoot = true;
         curWeapon = mainWeapon;
     }
@@ -24,11 +28,6 @@ public class PlayerAction : MonoBehaviour
     public void Update()
     {
         PlayerInput();
-    }
-
-    public void FixedUpdate()
-    {
-
     }
 
     public void PlayerInput()
@@ -42,17 +41,13 @@ public class PlayerAction : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Tab))
         {
             if (curWeapon == mainWeapon)
-            {
                 curWeapon = secondaryWeapon;
-            }
+
             else if (curWeapon == secondaryWeapon)
-            {
                 curWeapon = mainWeapon;
-            }
 
             Debug.Log("Current Weapon: " + curWeapon.name);
         }
-
     }
 
     public void ShootAtk()
@@ -79,5 +74,4 @@ public class PlayerAction : MonoBehaviour
         coolDownTimer = 0;
         canShoot = true;
     }
-
 }

@@ -1,17 +1,25 @@
+using System.Collections;
 using Unity.Cinemachine;
-using Unity.Mathematics;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public PlayerStats playerData;
 
     public float accSpeed;
     public float speed;
     public float boostMaxSpeed;
     public float rotateSpeed;
     public float strafeSpeed;
+
     public float h, v;
+
     public Rigidbody2D rb;
+
+    [Header("Boost")]
+    public float boostCap;
+    public float boostTimer;
+    public bool canBoost = true;
 
     [Header("Player side rotation")]
     public float orgRotPos;
@@ -33,28 +41,27 @@ public class PlayerMovement : MonoBehaviour
     public float lensOrg;
     public float zoomSpeed;
 
-    static void SetLog(string msg)
-    {
-        Debug.Log(msg);
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        speed = playerData.BaseMoveSpeed;
+        boostMaxSpeed = playerData.BoostSpeed;
+
+        boostCap = playerData.BoostCap;
+        boostTimer = boostCap;
     }
 
-    // Update is called once per frame
     void Update()
     {
         h = Input.GetAxis("Horizontal");
         v = Input.GetAxis("Vertical");
     }
+
     void FixedUpdate()
     {
         MovePlayer(v);
         RotatePlayer(h, v);
-        //RotateYAxis(h);
         StrafeLR(strafeSpeed);
     }
 
@@ -62,37 +69,57 @@ public class PlayerMovement : MonoBehaviour
     {
         float targetLens = lensOrg;
 
+        bool boosting = v != 0 &&
+                        Input.GetKey(KeyCode.LeftShift) &&
+                        canBoost;
+
         if (v != 0)
         {
-            rb.MovePosition(rb.position + (Vector2)rb.transform.up * v * speed * Time.fixedDeltaTime);
-            targetLens = lensNorm;
+            float currentSpeed = boosting ? boostMaxSpeed : speed;
+
+            rb.MovePosition(
+                rb.position +
+                (Vector2)rb.transform.up * v * currentSpeed * Time.fixedDeltaTime
+            );
+
+            targetLens = boosting ? lensMax : lensNorm;
         }
 
-        if (v != 0 && Input.GetKey(KeyCode.LeftShift))
+        if (boosting)
         {
-            rb.MovePosition(rb.position + (Vector2)rb.transform.up * v * boostMaxSpeed * Time.fixedDeltaTime);
-            targetLens = lensMax;
+            boostTimer -= Time.fixedDeltaTime;
 
             boostFX.SetActive(true);
             thrustFX.SetActive(false);
             frontFX.SetActive(false);
+
+            if (boostTimer <= 0)
+            {
+                boostTimer = 0;
+                canBoost = false;
+
+                StartCoroutine(BoostCoolDown());
+            }
+        }
+        else
+        {
+            boostFX.SetActive(false);
         }
 
-        if (v > 0)
+        if (!boosting && v > 0)
         {
             thrustFX.SetActive(true);
             frontFX.SetActive(false);
         }
-        else if (v < 0)
+        else if (!boosting && v < 0)
         {
             thrustFX.SetActive(false);
             frontFX.SetActive(true);
         }
-        else
+        else if (v == 0)
         {
             thrustFX.SetActive(false);
             frontFX.SetActive(false);
-            boostFX.SetActive(false);
         }
 
         cinCam.Lens.OrthographicSize = Mathf.MoveTowards(
@@ -101,20 +128,26 @@ public class PlayerMovement : MonoBehaviour
             zoomSpeed * Time.fixedDeltaTime
         );
     }
-    public void RotatePlayer(float h,float v)
+
+    public IEnumerator BoostCoolDown()
+    {
+        yield return new WaitForSeconds(boostCap);
+
+        boostTimer = boostCap;
+        canBoost = true;
+    }
+
+    public void RotatePlayer(float h, float v)
     {
         if (h != 0)
         {
             if (v >= 0)
-            {
                 rb.MoveRotation(rb.rotation - h * rotateSpeed * Time.fixedDeltaTime);
-            }
-            else if (v < 0)
-            {
-                rb.MoveRotation(rb.rotation + h * rotateSpeed * Time.fixedDeltaTime);
-            }
 
+            else
+                rb.MoveRotation(rb.rotation + h * rotateSpeed * Time.fixedDeltaTime);
         }
+
         if (h > 0)
         {
             rightStrafeFX.SetActive(false);
@@ -136,43 +169,15 @@ public class PlayerMovement : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Q))
         {
-            rb.MovePosition(rb.position - (Vector2)rb.transform.right * strafeVal * Time.fixedDeltaTime);
+            rb.MovePosition(
+                rb.position - (Vector2)rb.transform.right * strafeVal * Time.fixedDeltaTime
+            );
         }
         else if (Input.GetKey(KeyCode.E))
         {
-            rb.MovePosition(rb.position + (Vector2)rb.transform.right * strafeVal * Time.fixedDeltaTime);
-
+            rb.MovePosition(
+                rb.position + (Vector2)rb.transform.right * strafeVal * Time.fixedDeltaTime
+            );
         }
     }
-    public void Booster(float v)
-    {
-        if (v != 0 && Input.GetKey(KeyCode.LeftShift))
-        {
-            rb.MovePosition(rb.position + (Vector2)rb.transform.up * v * boostMaxSpeed * Time.fixedDeltaTime);
-        }
-    }
-
-
-
-
-
-    //public void RotateYAxis(float h)
-    //{
-    //    if (h > 0)
-    //    {
-    //        transform.localRotation = Quaternion.Euler(0,Mathf.MoveTowardsAngle
-    //            (transform.localEulerAngles.y, maxRotPosR, rotSpeedY * Time.fixedDeltaTime),0);
-    //    }
-    //    else if (h < 0)
-    //    {
-    //        transform.localRotation = Quaternion.Euler(0,Mathf.MoveTowardsAngle
-    //            (transform.localEulerAngles.y, maxRotPosL, rotSpeedY * Time.fixedDeltaTime),0);
-    //    }
-    //    else
-    //    {
-    //        transform.localRotation = Quaternion.Euler(0,Mathf.MoveTowardsAngle
-    //            (transform.localEulerAngles.y, orgRotPos, rotSpeedY * Time.fixedDeltaTime),0);
-    //    }
-    //}
-
 }
