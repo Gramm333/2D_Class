@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8314600410339223351}
   - component: {fileID: 5745554554282117342}
   - component: {fileID: 7114423901697536994}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Atk_Missile Elc
   m_TagString: Player_Missile
   m_Icon: {fileID: 0}
@@ -225,6 +225,18 @@ PrefabInstance:
     - target: {fileID: 6510166402840051392, guid: 8e8b2171ece00b247aff3f8b66284a34, type: 3}
       propertyPath: m_Name
       value: Missile_Elc
+      objectReference: {fileID: 0}
+    - target: {fileID: 6510166402840051392, guid: 8e8b2171ece00b247aff3f8b66284a34, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740738322962098454, guid: 8e8b2171ece00b247aff3f8b66284a34, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8420119883988823949, guid: 8e8b2171ece00b247aff3f8b66284a34, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

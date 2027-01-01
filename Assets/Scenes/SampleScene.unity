@@ -4250,7 +4250,7 @@ GameObject:
   - component: {fileID: 647820575}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7513,7 +7513,7 @@ GameObject:
   - component: {fileID: 1198029893}
   m_Layer: 0
   m_Name: MOB_Scout
-  m_TagString: Untagged
+  m_TagString: Mob
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12568,7 +12568,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2019302212}
   - component: {fileID: 2019302213}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Detection_Radius
   m_TagString: Untagged
   m_Icon: {fileID: 0}
