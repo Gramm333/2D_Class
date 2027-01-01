@@ -16,4 +16,5 @@ public class MobData : ScriptableObject
     public float mobHP;
     public float mobSpeed;
     public float mobDeathTimer;
+    public float ScoreValue;
 }

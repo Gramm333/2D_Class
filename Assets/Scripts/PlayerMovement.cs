@@ -12,6 +12,10 @@ public class PlayerMovement : MonoBehaviour
     public float rotateSpeed;
     public float strafeSpeed;
 
+    public float knockbackForce = 8f;
+    public float knockbackDuration = 1f;
+    private bool isKnockedBack;
+
     public float h, v;
 
     public Rigidbody2D rb;
@@ -60,6 +64,10 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        // Lock player controls during knockback.
+        if (isKnockedBack)
+            return;
+
         MovePlayer(v);
         RotatePlayer(h, v);
         StrafeLR(strafeSpeed);
@@ -143,7 +151,6 @@ public class PlayerMovement : MonoBehaviour
         {
             if (v >= 0)
                 rb.MoveRotation(rb.rotation - h * rotateSpeed * Time.fixedDeltaTime);
-
             else
                 rb.MoveRotation(rb.rotation + h * rotateSpeed * Time.fixedDeltaTime);
         }
@@ -180,4 +187,51 @@ public class PlayerMovement : MonoBehaviour
             );
         }
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("Player Collided with: " + collision.gameObject.name);
+
+        if (collision.gameObject.CompareTag("Mob") && !isKnockedBack)
+        {
+            Vector2 knockbackDirection =
+                ((Vector2)transform.position -
+                 (Vector2)collision.transform.position).normalized;
+
+            StartCoroutine(Knockback(knockbackDirection));
+
+            Debug.Log("Player Collided with Mob");
+        }
+    }
+
+    private IEnumerator Knockback(Vector2 direction)
+    {
+        // Lock controls immediately.
+        isKnockedBack = true;
+
+        // Disable movement thruster effects.
+        boostFX.SetActive(false);
+        thrustFX.SetActive(false);
+        frontFX.SetActive(false);
+        leftStrafeFX.SetActive(false);
+        rightStrafeFX.SetActive(false);
+
+        float timer = 0f;
+
+        while (timer < knockbackDuration)
+        {
+            rb.MovePosition(
+                rb.position +
+                direction * knockbackForce * Time.fixedDeltaTime
+            );
+
+            timer += Time.fixedDeltaTime;
+
+            yield return new WaitForFixedUpdate();
+        }
+
+        // Restore player controls.
+        isKnockedBack = false;
+    }
+
 }

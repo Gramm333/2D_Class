@@ -8,6 +8,7 @@ public class MobMainScript : MonoBehaviour
     public MobClass mobClass;
     public float mobHP;
     public float mobSpeed;
+    public float ScoreValue;
 
     [Header("Components")]
     public Rigidbody2D rb;
@@ -57,7 +58,7 @@ public class MobMainScript : MonoBehaviour
         mobClass = mobData.mobClass;
         mobHP = mobData.mobHP;
         mobSpeed = mobData.mobSpeed;
-
+        ScoreValue = mobData.ScoreValue;
         curPatrolCheck = patrolCheck01;
 
         mobState = MobState.Patrol;

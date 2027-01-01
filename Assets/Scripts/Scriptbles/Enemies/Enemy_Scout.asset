@@ -16,3 +16,4 @@ MonoBehaviour:
   mobHP: 10
   mobSpeed: 10
   mobDeathTimer: 0.5
+  ScoreValue: 10

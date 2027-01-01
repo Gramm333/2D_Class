@@ -46,6 +46,8 @@ public class PlayerDamageHandle : MonoBehaviour
                 transform.position,
                 Quaternion.identity
             );
+            Destroy(gameObject, 0.2f);
+            //enter End Game Scene
         }
 
         Debug.Log("Player Dead");
