@@ -8,11 +8,19 @@ public class ProjectileMain : MonoBehaviour
     public float moveSpeed;
 
     public GameObject hitFX;
+    public float lifeTime = 3f;
+
+    private bool hasHit;
 
     void Start()
     {
         curDmg = Random.Range(projectileData.minDmg, projectileData.maxDmg);
+        curDmg = Mathf.Round(curDmg);
+
         moveSpeed = projectileData.moveSpeed;
+
+        lifeTime = projectileData.lifeTime;
+        Destroy(gameObject, lifeTime);
     }
 
     void Update()
@@ -27,12 +35,43 @@ public class ProjectileMain : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Mob"))
+        CheckProjectileHit(collision.gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        CheckProjectileHit(other.gameObject);
+    }
+
+    private void CheckProjectileHit(GameObject target)
+    {
+        if (hasHit)
+            return;
+
+        bool validTarget = false;
+
+        switch (projectileData.projectileType)
+        {
+            case ProjectileType.Friendly:
+                validTarget = target.CompareTag("Mob");
+                break;
+
+            case ProjectileType.Enemy:
+                validTarget = target.CompareTag("Player");
+                break;
+        }
+
+        if (!validTarget)
+            return;
+
+        hasHit = true;
+
+        if (hitFX != null)
         {
             Instantiate(hitFX, transform.position, Quaternion.identity);
-
-            Destroy(gameObject, 1f);
         }
+
+        Destroy(gameObject, 1f);
     }
 
 }

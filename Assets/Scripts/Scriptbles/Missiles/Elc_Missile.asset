@@ -15,3 +15,4 @@ MonoBehaviour:
   minDmg: 1
   maxDmg: 5
   moveSpeed: 7
+  lifeTime: 4

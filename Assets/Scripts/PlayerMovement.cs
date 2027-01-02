@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     public float knockbackForce = 8f;
     public float knockbackDuration = 1f;
     private bool isKnockedBack;
+    public GameObject shield;
 
     public float h, v;
 
@@ -54,6 +55,8 @@ public class PlayerMovement : MonoBehaviour
 
         boostCap = playerData.BoostCap;
         boostTimer = boostCap;
+
+        shield.SetActive(false);
     }
 
     void Update()
@@ -216,10 +219,14 @@ public class PlayerMovement : MonoBehaviour
         leftStrafeFX.SetActive(false);
         rightStrafeFX.SetActive(false);
 
+        shield.SetActive(true);
+
         float timer = 0f;
 
         while (timer < knockbackDuration)
         {
+
+
             rb.MovePosition(
                 rb.position +
                 direction * knockbackForce * Time.fixedDeltaTime
@@ -230,7 +237,7 @@ public class PlayerMovement : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
 
-        // Restore player controls.
+        shield.SetActive(false);
         isKnockedBack = false;
     }
 

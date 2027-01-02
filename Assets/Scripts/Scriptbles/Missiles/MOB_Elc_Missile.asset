@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14f3a1e0531f1484999088c0e659b017, type: 3}
   m_Name: MOB_Elc_Missile
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
+  projectileType: 1
   minDmg: 1
   maxDmg: 5
   moveSpeed: 5
+  lifeTime: 4

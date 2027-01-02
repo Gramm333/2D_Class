@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MobMainScript : MonoBehaviour
@@ -27,6 +28,10 @@ public class MobMainScript : MonoBehaviour
     public float attackCoolDown;
     public float attackTimer;
 
+    [Header("Get Hit")]
+    public float getHitDuration = 0.2f;
+    private bool isGettingHit;
+
     [Header("VFX")]
     public GameObject hitVFX;
     public GameObject deathVFX;
@@ -41,10 +46,8 @@ public class MobMainScript : MonoBehaviour
 
     public MobState mobState;
 
-    private MobState previousState;
-
     private bool isDead;
-
+    private bool hasDetectedPlayer;
 
     void Start()
     {
@@ -59,6 +62,7 @@ public class MobMainScript : MonoBehaviour
         mobHP = mobData.mobHP;
         mobSpeed = mobData.mobSpeed;
         ScoreValue = mobData.ScoreValue;
+
         curPatrolCheck = patrolCheck01;
 
         mobState = MobState.Patrol;
@@ -75,6 +79,7 @@ public class MobMainScript : MonoBehaviour
 
         HandleMobState();
     }
+
     public void RotateMob(Vector2 direction)
     {
         if (direction == Vector2.zero)
@@ -128,7 +133,8 @@ public class MobMainScript : MonoBehaviour
 
     public void Patrol()
     {
-        if (curTarget != null)
+        // Once the player has been detected, never return to patrol.
+        if (hasDetectedPlayer)
         {
             ChangeState(MobState.Chase);
             return;
@@ -137,6 +143,7 @@ public class MobMainScript : MonoBehaviour
         Vector2 targetPos = curPatrolCheck.position;
 
         Vector2 direction = targetPos - rb.position;
+
         RotateMob(direction);
 
         rb.MovePosition(Vector2.MoveTowards(
@@ -163,10 +170,7 @@ public class MobMainScript : MonoBehaviour
     public void Chase()
     {
         if (curTarget == null)
-        {
-            ChangeState(MobState.Patrol);
             return;
-        }
 
         float distance = Vector2.Distance(
             transform.position,
@@ -180,6 +184,7 @@ public class MobMainScript : MonoBehaviour
         }
 
         Vector2 direction = curTarget.position - transform.position;
+
         RotateMob(direction);
 
         rb.MovePosition(Vector2.MoveTowards(
@@ -192,10 +197,8 @@ public class MobMainScript : MonoBehaviour
     public void Attack()
     {
         if (curTarget == null)
-        {
-            ChangeState(MobState.Patrol);
             return;
-        }
+
         Vector2 direction = curTarget.position - transform.position;
 
         RotateMob(direction);
@@ -235,11 +238,6 @@ public class MobMainScript : MonoBehaviour
         );
     }
 
-    public void GetHit()
-    {
-        ChangeState(previousState);
-    }
-
     public void TakeDamage(float damage, Vector2 hitPos)
     {
         if (isDead)
@@ -258,20 +256,45 @@ public class MobMainScript : MonoBehaviour
             return;
         }
 
-        previousState = mobState;
+        // Interrupt current combat state and enter GetHit.
+        if (!isGettingHit)
+        {
+            StartCoroutine(GetHitReaction());
+        }
+    }
+
+    private IEnumerator GetHitReaction()
+    {
+        isGettingHit = true;
 
         ChangeState(MobState.GetHit);
+
+        yield return new WaitForSeconds(getHitDuration);
+
+        isGettingHit = false;
+
+        if (!isDead)
+        {
+            // Always return to Chase after receiving damage.
+            ChangeState(MobState.Chase);
+        }
+    }
+
+    public void GetHit()
+    {
+        // State is controlled by GetHitReaction coroutine.
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Detect player.
+        // Detect player and permanently enter combat mode.
         if (other.CompareTag("Player"))
         {
-            curTarget = other.transform;
-
-            if (mobState == MobState.Patrol)
+            if (!hasDetectedPlayer)
             {
+                hasDetectedPlayer = true;
+                curTarget = other.transform;
+
                 ChangeState(MobState.Chase);
             }
         }
@@ -286,23 +309,6 @@ public class MobMainScript : MonoBehaviour
                 Vector2 hitPos = other.ClosestPoint(transform.position);
 
                 TakeDamage(shot.curDmg, hitPos);
-            }
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        // Player leaves detection radius.
-        if (other.CompareTag("Player"))
-        {
-            if (curTarget == other.transform)
-            {
-                curTarget = null;
-
-                if (mobState != MobState.GetHit)
-                {
-                    ChangeState(MobState.Patrol);
-                }
             }
         }
     }
@@ -325,5 +331,4 @@ public class MobMainScript : MonoBehaviour
 
         Destroy(gameObject, mobData.mobDeathTimer);
     }
-
 }
