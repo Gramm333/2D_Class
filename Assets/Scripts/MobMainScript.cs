@@ -14,6 +14,7 @@ public class MobMainScript : MonoBehaviour
     [Header("Components")]
     public Rigidbody2D rb;
     public Transform curTarget;
+    public GameObject thrustersFX;
 
     [Header("Patrol")]
     public Transform patrolCheck01;
@@ -76,7 +77,7 @@ public class MobMainScript : MonoBehaviour
             return;
 
         MobCoolDown();
-
+        ToggleThrustersFX();
         HandleMobState();
     }
 
@@ -330,5 +331,18 @@ public class MobMainScript : MonoBehaviour
         }
 
         Destroy(gameObject, mobData.mobDeathTimer);
+    }
+    public void ToggleThrustersFX()
+    {
+        if (thrustersFX == null)
+            return;
+        if (mobState == MobState.Attack)
+        {
+            thrustersFX.SetActive(false);
+        }
+        else
+        {
+            thrustersFX.SetActive(true);
+        }
     }
 }

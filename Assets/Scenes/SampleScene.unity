@@ -13198,6 +13198,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2068119599}
     - target: {fileID: 3453543786120195088, guid: aea3fa41e89d0c44b8c3ac3c66cd2760, type: 3}
+      propertyPath: lensMax
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3453543786120195088, guid: aea3fa41e89d0c44b8c3ac3c66cd2760, type: 3}
+      propertyPath: lensOrg
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 3453543786120195088, guid: aea3fa41e89d0c44b8c3ac3c66cd2760, type: 3}
       propertyPath: knockbackForce
       value: 5
       objectReference: {fileID: 0}
@@ -13314,8 +13322,8 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 1900546352}
   - {fileID: 619394802}
-  - {fileID: 188378050565630974}
   - {fileID: 936921530}
+  - {fileID: 188378050565630974}
   - {fileID: 21993415322251066}
   - {fileID: 3027708928518138685}
   - {fileID: 1095867563}
